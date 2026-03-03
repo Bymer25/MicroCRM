@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Микрокредитование | Панель управления</title>
+    <!-- Normalize.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <!-- Google Fonts Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Боковое меню (sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar__header">
+                <a href="#" class="sidebar__logo">
+                    <i class="fas fa-hand-holding-usd"></i> <span>MicroCRM</span>
+                </a>
+            </div>
+            <nav class="menu">
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <a href="#" class="menu__link menu__link--active">
+                            <i class="fas fa-tachometer-alt"></i> <span>Дашборд</span>
+                        </a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#" class="menu__link">
+                            <i class="fas fa-users"></i> <span>Клиенты</span>
+                        </a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#" class="menu__link">
+                            <i class="fas fa-file-invoice-dollar"></i> <span>Займы</span>
+                        </a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#" class="menu__link">
+                            <i class="fas fa-chart-line"></i> <span>Отчёты</span>
+                        </a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#" class="menu__link">
+                            <i class="fas fa-cog"></i> <span>Настройки</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main">
+            <!-- Шапка (header) -->
+            <header class="header">
+                <div class="header__title">
+                    Добро пожаловать, <span>Админ</span>
+                </div>
+                <div class="header__user">
+                    <div class="header__notification">
+                        <i class="far fa-bell"></i>
+                        <span class="header__badge">3</span>
+                    </div>
+                    <div class="header__profile">
+                        <div class="header__avatar">
+                            <span>A</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Основная область контента -->
+            <div class="content">
+                <!-- Блок карточек статистики -->
+                <div class="dashboard">
+                    <div class="card">
+                        <div class="card__icon card__icon--blue">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="card__info">
+                            <div class="card__title">Выдано всего</div>
+                            <div class="card__value">₽ 2.4M</div>
+                            <div class="card__trend card__trend--positive">
+                                <i class="fas fa-arrow-up"></i> +12% с прошлого месяца
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__icon card__icon--green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card__info">
+                            <div class="card__title">Активные клиенты</div>
+                            <div class="card__value">156</div>
+                            <div class="card__trend card__trend--positive">
+                                <i class="fas fa-arrow-up"></i> +8
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__icon card__icon--orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card__info">
+                            <div class="card__title">Активные займы</div>
+                            <div class="card__value">89</div>
+                            <div class="card__trend card__trend--negative">
+                                <i class="fas fa-arrow-down"></i> 3 просрочки
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__icon card__icon--red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card__info">
+                            <div class="card__title">Просрочено</div>
+                            <div class="card__value">₽ 128K</div>
+                            <div class="card__trend card__trend--negative">
+                                <i class="fas fa-arrow-up"></i> +5%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок с таблицей последних займов -->
+                <div class="table-section">
+                    <div class="table-section__header">
+                        <h3 class="table-section__title">Последние заявки на займы</h3>
+                        <a href="#" class="button button--secondary">
+                            <i class="fas fa-eye"></i> Все заявки
+                        </a>
+                    </div>
+
+                    <table class="loan-table" id="loanTable">
+                        <thead>
+                            <tr>
+                                <th>Клиент</th>
+                                <th>Сумма</th>
+                                <th>Срок</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loanTableBody">
+                            <tr>
+                                <td>Иванов Иван</td>
+                                <td>₽ 25 000</td>
+                                <td>12 мес</td>
+                                <td><span class="status status--active">Активен</span></td>
+                                <td><i class="fas fa-ellipsis-v" style="cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Петрова Елена</td>
+                                <td>₽ 40 000</td>
+                                <td>24 мес</td>
+                                <td><span class="status status--paid">Погашен</span></td>
+                                <td><i class="fas fa-ellipsis-v" style="cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Сидоров Алексей</td>
+                                <td>₽ 15 000</td>
+                                <td>6 мес</td>
+                                <td><span class="status status--overdue">Просрочен</span></td>
+                                <td><i class="fas fa-ellipsis-v" style="cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Козлова Мария</td>
+                                <td>₽ 30 000</td>
+                                <td>12 мес</td>
+                                <td><span class="status status--active">Активен</span></td>
+                                <td><i class="fas fa-ellipsis-v" style="cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Николаев Дмитрий</td>
+                                <td>₽ 20 000</td>
+                                <td>9 мес</td>
+                                <td><span class="status status--active">Активен</span></td>
+                                <td><i class="fas fa-ellipsis-v" style="cursor: pointer;"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Новые блоки: Калькулятор и Добавление клиента -->
+                <div class="tools">
+                    <!-- Блок калькулятора кредитов -->
+                    <div class="calculator">
+                        <h3 class="calculator__title">Калькулятор кредита</h3>
+                        <div class="calculator__field">
+                            <label class="calculator__label">Сумма кредита (₽)</label>
+                            <input type="number" id="loanAmount" class="calculator__input" value="100000" min="1000">
+                        </div>
+                        <div class="calculator__field">
+                            <label class="calculator__label">Срок (мес)</label>
+                            <input type="number" id="loanTerm" class="calculator__input" value="12" min="1">
+                        </div>
+                        <div class="calculator__field">
+                            <label class="calculator__label">Процентная ставка (%)</label>
+                            <input type="number" id="loanRate" class="calculator__input" value="15" min="0.1" step="0.1">
+                        </div>
+                        <button class="button calculator__button" id="calcButton">Рассчитать</button>
+                        <div class="calculator__result">
+                            <p>Ежемесячный платёж: <span id="monthlyPayment">0</span> ₽</p>
+                            <p>Общая переплата: <span id="totalOverpayment">0</span> ₽</p>
+                        </div>
+                    </div>
+
+                    <!-- Блок добавления клиента -->
+                    <div class="add-client">
+                        <h3 class="add-client__title">Быстрое добавление клиента</h3>
+                        <div class="add-client__field">
+                            <label class="add-client__label">Имя</label>
+                            <input type="text" id="clientName" class="add-client__input" placeholder="Иванов Иван">
+                        </div>
+                        <div class="add-client__field">
+                            <label class="add-client__label">Телефон</label>
+                            <input type="tel" id="clientPhone" class="add-client__input" placeholder="+7 (999) 123-45-67">
+                        </div>
+                        <div class="add-client__field">
+                            <label class="add-client__label">Email</label>
+                            <input type="email" id="clientEmail" class="add-client__input" placeholder="ivanov@mail.ru">
+                        </div>
+                        <button class="button add-client__button" id="addClientBtn">Добавить клиента</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Подключаем скрипт -->
+    <script src="script.js"></script>
+</body>
+</html>

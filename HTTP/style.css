@@ -1,0 +1,502 @@
+/* Основные стили, придерживаясь БЭМ-подхода */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f7fc;
+    color: #2c3e50;
+    line-height: 1.5;
+}
+
+/* Блок page — корневой контейнер */
+.page {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Блок sidebar (левая колонка) */
+.sidebar {
+    width: 260px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar__header {
+    padding: 20px;
+    border-bottom: 1px solid #34495e;
+}
+
+.sidebar__logo {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar__logo i {
+    color: #3498db;
+}
+
+/* Блок меню */
+.menu {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.menu__list {
+    list-style: none;
+}
+
+.menu__item {
+    margin-bottom: 5px;
+}
+
+.menu__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.menu__link:hover,
+.menu__link--active {
+    background-color: #34495e;
+    color: #fff;
+    border-left-color: #3498db;
+}
+
+.menu__link i {
+    width: 20px;
+    font-size: 1.2rem;
+}
+
+/* Блок main (правая часть) */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Блок header (шапка) */
+.header {
+    background-color: #fff;
+    padding: 0 30px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header__title {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #7f8c8d;
+}
+
+.header__title span {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.header__user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__notification {
+    position: relative;
+    color: #7f8c8d;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.header__badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #e74c3c;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.header__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.header__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #3498db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Блок content (основное содержимое) */
+.content {
+    padding: 30px;
+    flex: 1;
+}
+
+/* Блок dashboard (группа карточек статистики) */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Блок card (карточка KPI) */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-right: 15px;
+}
+
+.card__icon--blue {
+    background-color: #e1f0fa;
+    color: #2980b9;
+}
+
+.card__icon--green {
+    background-color: #d5f5e3;
+    color: #27ae60;
+}
+
+.card__icon--orange {
+    background-color: #fef5e7;
+    color: #f39c12;
+}
+
+.card__icon--red {
+    background-color: #fdedec;
+    color: #c0392b;
+}
+
+.card__info {
+    flex: 1;
+}
+
+.card__title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.card__value {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.card__trend {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.card__trend--positive {
+    color: #27ae60;
+}
+
+.card__trend--negative {
+    color: #c0392b;
+}
+
+/* Блок таблицы */
+.table-section {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.table-section__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-section__title {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Блок кнопки */
+.button {
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #2980b9;
+}
+
+.button--secondary {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+.button--secondary:hover {
+    background-color: #d5dbdb;
+}
+
+/* Блок таблицы (loans) */
+.loan-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.loan-table th {
+    text-align: left;
+    padding: 12px 10px;
+    font-weight: 500;
+    color: #7f8c8d;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.loan-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f2f3f4;
+}
+
+.loan-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Элемент ячейки со статусом */
+.status {
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status--active {
+    background-color: #d5f5e3;
+    color: #27ae60;
+}
+
+.status--overdue {
+    background-color: #fdedec;
+    color: #c0392b;
+}
+
+.status--paid {
+    background-color: #ebf5fb;
+    color: #2980b9;
+}
+
+/* Блок действий (быстрые действия) */
+.actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.action-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    border: 1px solid #ecf0f1;
+}
+
+.action-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.action-card__icon {
+    font-size: 2rem;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.action-card__title {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.action-card__description {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .page {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 10px;
+    }
+    .sidebar__header {
+        border-bottom: none;
+        padding: 10px;
+    }
+    .menu {
+        padding: 0;
+    }
+    .menu__list {
+        display: flex;
+    }
+    .menu__link span {
+        display: none;
+    }
+    .header {
+        padding: 0 15px;
+    }
+    .content {
+        padding: 20px;
+    }
+}
+/* Новые блоки: tools, calculator, add-client */
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.calculator,
+.add-client {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.calculator__title,
+.add-client__title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.calculator__field,
+.add-client__field {
+    margin-bottom: 15px;
+}
+
+.calculator__label,
+.add-client__label {
+    display: block;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.calculator__input,
+.add-client__input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.calculator__input:focus,
+.add-client__input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.calculator__button,
+.add-client__button {
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.calculator__result {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.calculator__result p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.calculator__result span {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tools {
+        grid-template-columns: 1fr;
+    }
+}
