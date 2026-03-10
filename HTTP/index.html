@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Микрокредитование | Панель управления</title>
-    <!-- Normalize.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <!-- Google Fonts Roboto -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Наши стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="page">
-        <!-- Боковое меню (sidebar) -->
         <aside class="sidebar">
             <div class="sidebar__header">
                 <a href="#" class="sidebar__logo">
@@ -53,9 +48,7 @@
             </nav>
         </aside>
 
-        <!-- Основной контент -->
         <main class="main">
-            <!-- Шапка (header) -->
             <header class="header">
                 <div class="header__title">
                     Добро пожаловать, <span>Админ</span>
@@ -73,10 +66,8 @@
                     </div>
                 </div>
             </header>
-
-            <!-- Основная область контента -->
+            
             <div class="content">
-                <!-- Блок карточек статистики -->
                 <div class="dashboard">
                     <div class="card">
                         <div class="card__icon card__icon--blue">
@@ -127,8 +118,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Блок с таблицей последних займов -->
                 <div class="table-section">
                     <div class="table-section__header">
                         <h3 class="table-section__title">Последние заявки на займы</h3>
@@ -187,9 +176,7 @@
                     </table>
                 </div>
 
-                <!-- Новые блоки: Калькулятор и Добавление клиента -->
                 <div class="tools">
-                    <!-- Блок калькулятора кредитов -->
                     <div class="calculator">
                         <h3 class="calculator__title">Калькулятор кредита</h3>
                         <div class="calculator__field">
@@ -210,8 +197,6 @@
                             <p>Общая переплата: <span id="totalOverpayment">0</span> ₽</p>
                         </div>
                     </div>
-
-                    <!-- Блок добавления клиента -->
                     <div class="add-client">
                         <h3 class="add-client__title">Быстрое добавление клиента</h3>
                         <div class="add-client__field">
@@ -233,7 +218,7 @@
         </main>
     </div>
 
-    <!-- Подключаем скрипт -->
     <script src="script.js"></script>
 </body>
+
 </html>
